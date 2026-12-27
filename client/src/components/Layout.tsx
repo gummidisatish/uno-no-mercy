@@ -1,6 +1,5 @@
 import {
   Download,
-  Flame,
   Home,
   LogOut,
   Trophy,
@@ -136,9 +135,11 @@ export function Layout({ children }: LayoutProps) {
             onClick={() => setPage('home')}
             className="flex items-center gap-2.5 text-left transition hover:opacity-90"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 via-orange-500 to-amber-400 shadow-lg shadow-red-500/25">
-              <Flame className="h-6 w-6 text-white" />
-            </div>
+            <img
+              src="/icon-192.png"
+              alt="NO MERCY"
+              className="h-10 w-10 rounded-xl object-cover shadow-lg shadow-orange-500/25 ring-1 ring-amber-300/40"
+            />
             <div>
               <div className="font-display text-lg font-bold leading-none tracking-wide text-white">
                 NO <span className="text-amber-400">MERCY</span>
