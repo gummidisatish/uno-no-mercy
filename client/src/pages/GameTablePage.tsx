@@ -236,8 +236,28 @@ export function GameTablePage() {
     setPage('home');
   };
 
+  const ambientColorGlow: Record<BaseColor, string> = {
+    RED: 'rgba(239, 68, 68, 0.22)',
+    YELLOW: 'rgba(250, 204, 21, 0.2)',
+    GREEN: 'rgba(16, 185, 129, 0.22)',
+    BLUE: 'rgba(59, 130, 246, 0.24)',
+  };
+  const nearMercy =
+    Boolean(me && !me.eliminated && me.cardCount / gameView.settings.mercyThreshold >= 0.76);
+
   return (
-    <div className="felt-bg relative flex min-h-screen flex-col justify-between overflow-hidden px-2 py-2 sm:px-4 sm:py-3">
+    <div
+      className={`felt-bg relative flex min-h-screen flex-col justify-between overflow-hidden px-2 py-2 sm:px-4 sm:py-3 ${
+        nearMercy ? 'mercy-vignette' : ''
+      }`}
+    >
+      {/* Active-color reactive spotlight */}
+      <div
+        className="pointer-events-none fixed inset-0 transition-colors duration-700"
+        style={{
+          background: `radial-gradient(circle at 50% 48%, ${ambientColorGlow[gameView.activeColor]} 0%, transparent 58%)`,
+        }}
+      />
       {/* Top Bar */}
       <div className="relative z-20 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -349,7 +369,11 @@ export function GameTablePage() {
 
       {/* Center Felt Table */}
       <div className="relative mx-auto my-3 flex w-full max-w-3xl flex-1 items-center justify-center px-2">
-        <div className="table-surface relative flex min-h-[235px] w-full flex-col items-center justify-center gap-4 rounded-[3.25rem] px-6 py-6 sm:min-h-[275px] sm:rounded-[5.5rem]">
+        <div
+          className={`table-surface relative flex min-h-[235px] w-full flex-col items-center justify-center gap-4 rounded-[3.25rem] px-6 py-6 transition-all duration-300 sm:min-h-[275px] sm:rounded-[5.5rem] ${
+            gameView.pendingDraw > 0 ? 'table-stack-danger' : ''
+          }`}
+        >
           {/* Dramatic Action Banner Overlay */}
           {bannerEvent && (
             <div

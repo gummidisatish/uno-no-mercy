@@ -9,6 +9,8 @@ interface MatchOverModalProps {
   onLeaveHome: () => void;
 }
 
+const CONFETTI_COLORS = ['#fbbf24', '#ef4444', '#22c55e', '#3b82f6', '#f97316', '#e879f9'];
+
 export function MatchOverModal({
   payload,
   myUserId,
@@ -19,7 +21,21 @@ export function MatchOverModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="animate-floatIn glass-panel w-full max-w-lg rounded-3xl border border-amber-400/30 p-6 shadow-2xl sm:p-8">
+      {/* Victory Confetti */}
+      {iWon &&
+        Array.from({ length: 28 }, (_, i) => (
+          <div
+            key={i}
+            className="confetti-piece h-3 w-2 rounded-sm"
+            style={{
+              left: `${(i * 3.7) % 100}%`,
+              backgroundColor: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+              animationDuration: `${2.4 + (i % 5) * 0.45}s`,
+              animationDelay: `${(i % 7) * 0.18}s`,
+            }}
+          />
+        ))}
+      <div className="animate-floatIn glass-panel relative z-10 w-full max-w-lg rounded-3xl border border-amber-400/35 p-6 shadow-2xl sm:p-8">
         <div className="text-center">
           <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-lg shadow-amber-500/30">
             {iWon ? (
@@ -51,8 +67,8 @@ export function MatchOverModal({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="w-6 font-display text-base font-bold text-amber-300">
-                  #{p.placement}
+                <span className="w-7 font-display text-base font-bold">
+                  {p.placement === 1 ? '🥇' : p.placement === 2 ? '🥈' : p.placement === 3 ? '🥉' : `#${p.placement}`}
                 </span>
                 <Avatar avatarId={p.avatarId} avatarColor={p.avatarColor} size="sm" />
                 <div>

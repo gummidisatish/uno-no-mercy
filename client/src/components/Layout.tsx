@@ -197,7 +197,10 @@ export function Layout({ children }: LayoutProps) {
                 onClick={() => setPage('profile')}
                 className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 py-1 pl-1 pr-3 transition hover:bg-white/10"
               >
-                <Avatar avatarId={user.avatarId} avatarColor={user.avatarColor} size="sm" />
+                <div className="relative">
+                  <Avatar avatarId={user.avatarId} avatarColor={user.avatarColor} size="sm" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-slate-950 bg-emerald-400" />
+                </div>
                 <div className="hidden text-left sm:block">
                   <div className="text-xs font-bold leading-tight text-white">
                     {user.displayName}

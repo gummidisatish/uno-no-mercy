@@ -124,9 +124,22 @@ export function LobbyRoomPage() {
               <Copy className="h-3.5 w-3.5" />
             </button>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            {currentLobby.isPublic ? 'Public lobby' : 'Private lobby'} •{' '}
-            {currentLobby.seats.length}/{currentLobby.maxPlayers} players seated
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span>
+              {currentLobby.isPublic ? 'Public lobby' : 'Private lobby'} •{' '}
+              {currentLobby.seats.length}/{currentLobby.maxPlayers} players seated
+            </span>
+            {currentLobby.settings.stacking &&
+            currentLobby.settings.sevenZero &&
+            currentLobby.settings.mercyThreshold === 25 ? (
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                Standard Ranked Rules
+              </span>
+            ) : (
+              <span className="rounded-full border border-purple-400/30 bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+                Custom Rules
+              </span>
+            )}
           </p>
         </div>
 
@@ -222,7 +235,11 @@ export function LobbyRoomPage() {
               return (
                 <div
                   key={seat.userId}
-                  className="glass-panel relative flex h-36 flex-col items-center justify-center gap-2 rounded-2xl p-4"
+                  className={`glass-panel relative flex h-36 flex-col items-center justify-center gap-2 rounded-2xl p-4 transition-all duration-200 ${
+                    seat.ready || seat.isHost
+                      ? 'ring-2 ring-emerald-400/45 shadow-[0_0_22px_rgba(16,185,129,0.16)]'
+                      : ''
+                  }`}
                 >
                   {isHost && !seat.isHost && (
                     <button
