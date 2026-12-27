@@ -50,20 +50,36 @@ export function AuthPage() {
   };
 
   return (
-    <div className="felt-bg flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="grid w-full max-w-5xl gap-8 lg:grid-cols-2 lg:items-center">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#04080b] px-4 py-10">
+      {/* Full-Bleed Cinematic Arena Artwork */}
+      <img
+        src="/hero-bg.jpg"
+        alt=""
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover opacity-55"
+      />
+      <div className="pointer-events-none fixed inset-0 bg-gradient-to-r from-[#04080b]/95 via-[#04080b]/70 to-[#04080b]/85" />
+      <div className="pointer-events-none fixed inset-0 bg-gradient-to-t from-[#04080b] via-transparent to-[#04080b]/60" />
+
+      <div className="relative z-10 grid w-full max-w-5xl gap-8 lg:grid-cols-2 lg:items-center">
         {/* Left Hero */}
         <div className="space-y-6 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300">
-            <Flame className="h-4 w-4" />
-            Show ’em No Mercy • Multiplayer
+          <div className="flex items-center justify-center gap-3 lg:justify-start">
+            <img
+              src="/icon-192.png"
+              alt="NO MERCY"
+              className="h-12 w-12 rounded-2xl object-cover shadow-xl shadow-orange-500/30 ring-2 ring-amber-300/50"
+            />
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300">
+              <Flame className="h-4 w-4" />
+              Show ’em No Mercy • Live
+            </div>
           </div>
 
-          <h1 className="font-display text-5xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
-            Stack. Swap.
+          <h1 className="font-poster text-6xl leading-[0.95] text-white drop-shadow-2xl sm:text-7xl lg:text-8xl">
+            STACK. SWAP.
             <br />
             <span className="bg-gradient-to-r from-red-400 via-orange-400 to-amber-300 bg-clip-text text-transparent">
-              Knock ’em Out.
+              KNOCK ’EM OUT.
             </span>
           </h1>
 
@@ -292,7 +308,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-orange-500/25 transition hover:brightness-110 disabled:opacity-60"
+              className="btn-shimmer btn-tactile flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 py-3.5 text-sm font-extrabold uppercase tracking-wider text-slate-950 shadow-xl shadow-orange-500/30 hover:brightness-110 disabled:opacity-60"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {mode === 'login' ? 'Sign In & Play' : 'Create Account'}

@@ -86,13 +86,34 @@ export function HomePage() {
 
   return (
     <div className="space-y-6">
-      {/* Executive Player Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0e322a] via-[#0e1720] to-[#2c0e14] p-6 shadow-2xl sm:p-8">
-        <div className="pointer-events-none absolute -right-4 -top-6 hidden opacity-30 lg:flex lg:-space-x-6">
-          <div className="-rotate-12">
+      {/* Executive Player Hero Banner with Cinematic Artwork */}
+      <section className="relative overflow-hidden rounded-3xl border border-amber-300/20 p-6 shadow-2xl sm:p-9">
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04080b]/95 via-[#071614]/75 to-[#1f090d]/70" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04080b]/80 via-transparent to-transparent" />
+
+        {/* Subtle Rising Ember Sparks */}
+        {[12, 28, 44, 61, 74, 86].map((left, idx) => (
+          <span
+            key={left}
+            className="ember h-1.5 w-1.5 bg-amber-300/80 shadow-[0_0_8px_#fbbf24]"
+            style={{
+              left: `${left}%`,
+              animationDuration: `${3.4 + (idx % 3) * 1.1}s`,
+              animationDelay: `${idx * 0.55}s`,
+            }}
+          />
+        ))}
+
+        <div className="pointer-events-none absolute -right-3 top-4 hidden opacity-70 lg:flex lg:-space-x-6">
+          <div className="-rotate-12 drop-shadow-2xl">
             <GameCard card={{ id: 'h1', color: 'RED', kind: 'DRAW_4', drawAmount: 4 }} size="sm" />
           </div>
-          <div className="rotate-6">
+          <div className="rotate-6 drop-shadow-2xl">
             <GameCard
               card={{ id: 'h2', color: 'WILD', kind: 'WILD_DRAW_10', drawAmount: 10 }}
               size="sm"
@@ -121,7 +142,7 @@ export function HomePage() {
                   {gamesPlayed} Ranked Matches
                 </span>
               </div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="font-poster text-4xl leading-none text-white drop-shadow-lg sm:text-6xl">
                 {user?.displayName}
               </h1>
               <p className="max-w-lg text-sm text-slate-300">
@@ -133,7 +154,7 @@ export function HomePage() {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => setShowCreate(true)}
-              className="btn-tactile flex items-center gap-2 rounded-2xl bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-orange-500/25 hover:brightness-110"
+              className="btn-shimmer btn-tactile flex items-center gap-2 rounded-2xl bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide text-slate-950 shadow-xl shadow-orange-500/30 hover:brightness-110"
             >
               <Plus className="h-5 w-5" />
               Create Lobby
@@ -194,7 +215,7 @@ export function HomePage() {
           return (
             <div
               key={card.label}
-              className={`glass-panel rounded-2xl border-t-2 p-4 sm:p-5 ${card.border}`}
+              className={`glass-panel glass-panel-hover rounded-2xl border-t-2 p-4 sm:p-5 ${card.border}`}
             >
               <div className="flex items-start justify-between">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
