@@ -132,7 +132,7 @@ export function ProfilePage() {
             return (
               <div
                 key={stat.label}
-                className="glass-panel flex flex-col justify-between rounded-2xl p-5"
+                className="glass-panel glass-panel-hover flex flex-col justify-between rounded-2xl p-5"
               >
                 <Icon className={`h-6 w-6 ${stat.color}`} />
                 <div className="mt-4">

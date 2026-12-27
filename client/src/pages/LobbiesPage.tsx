@@ -41,8 +41,10 @@ export function LobbiesPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-3xl font-bold text-white">Public Lobbies</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="font-poster text-4xl leading-none text-white sm:text-5xl">
+            PUBLIC <span className="text-amber-400">TABLES</span>
+          </h1>
+          <p className="mt-1 text-sm text-slate-400">
             Jump into an open table or create your own private room for friends.
           </p>
         </div>
@@ -109,7 +111,7 @@ export function LobbiesPage() {
           {publicLobbies.map((lobby) => (
             <div
               key={lobby.code}
-              className="glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5"
+              className="glass-panel glass-panel-hover flex flex-col justify-between gap-4 rounded-2xl p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
