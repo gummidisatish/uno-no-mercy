@@ -1,6 +1,5 @@
 import {
   Download,
-  Flame,
   Home,
   LogOut,
   Swords,
@@ -13,6 +12,7 @@ import {
 import { useEffect, useState, type ReactNode } from 'react';
 import { api, setStoredToken } from '../lib/api';
 import { sound } from '../lib/audio';
+import { computeArenaScore, getRankTier } from '../lib/ranks';
 import { disconnectSocket, getSocket } from '../lib/socket';
 import { useAppStore, type AppPage } from '../store/useAppStore';
 import { Avatar } from './Avatar';
@@ -124,6 +124,13 @@ export function Layout({ children }: LayoutProps) {
   };
 
   const streak = user?.stats?.currentStreak ?? 0;
+  const rankInfo = getRankTier(
+    computeArenaScore(
+      user?.stats?.wins ?? 0,
+      user?.stats?.knockoutsCaused ?? 0,
+      user?.stats?.gamesPlayed ?? 0
+    )
+  );
 
   return (
     <div className="felt-bg flex min-h-screen overflow-x-hidden">
@@ -213,9 +220,12 @@ export function Layout({ children }: LayoutProps) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-xs font-bold text-white">{user.displayName}</div>
-                <div className="flex items-center gap-1 text-[10px] font-semibold text-amber-300/90">
-                  <Flame className="h-3 w-3" />
-                  {streak > 0 ? `${streak} win streak` : `@${user.username}`}
+                <div className={`flex items-center gap-1 text-[10px] font-semibold ${rankInfo.tier.color}`}>
+                  <span>{rankInfo.tier.badge}</span>
+                  <span className="truncate">
+                    {rankInfo.tier.name}
+                    {streak > 0 ? ` • 🔥${streak}` : ''}
+                  </span>
                 </div>
               </div>
             </button>

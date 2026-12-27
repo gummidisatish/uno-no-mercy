@@ -16,6 +16,7 @@ import { Avatar } from '../components/Avatar';
 import { CreateLobbyModal } from '../components/CreateLobbyModal';
 import { GameCard } from '../components/GameCard';
 import { api, type FriendEntry, type MatchHistoryItem } from '../lib/api';
+import { computeArenaScore, getRankTier } from '../lib/ranks';
 import { getSocket } from '../lib/socket';
 import { useAppStore } from '../store/useAppStore';
 
@@ -83,6 +84,8 @@ export function HomePage() {
   const s = user?.stats;
   const gamesPlayed = s?.gamesPlayed ?? 0;
   const winRate = gamesPlayed > 0 ? Math.round(((s?.wins ?? 0) / gamesPlayed) * 100) : 0;
+  const arenaScore = computeArenaScore(s?.wins ?? 0, s?.knockoutsCaused ?? 0, gamesPlayed);
+  const { tier, progressPct, pointsToNext } = getRankTier(arenaScore);
 
   return (
     <div className="space-y-6">
@@ -134,20 +137,34 @@ export function HomePage() {
             </div>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider ${tier.ring} ${tier.color}`}
+                >
+                  <span>{tier.badge}</span>
+                  {tier.name}
+                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
                   <Flame className="h-3.5 w-3.5" />
-                  {s && s.currentStreak > 0 ? `${s.currentStreak} Win Streak` : 'Ready to Play'}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">
-                  {gamesPlayed} Ranked Matches
+                  {s && s.currentStreak > 0 ? `${s.currentStreak} Win Streak` : `${arenaScore} XP`}
                 </span>
               </div>
               <h1 className="font-poster text-4xl leading-none text-white drop-shadow-lg sm:text-6xl">
                 {user?.displayName}
               </h1>
-              <p className="max-w-lg text-sm text-slate-300">
-                Create a table for friends, share a WhatsApp invite link, or climb the global leaderboard.
-              </p>
+              <div className="max-w-sm space-y-1 pt-0.5">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                  <span>{arenaScore} Arena XP</span>
+                  <span>
+                    {tier.nextScore ? `${pointsToNext} XP to next rank` : 'Max Rank Reached!'}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/50 ring-1 ring-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-red-500 transition-all duration-500"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 

@@ -237,17 +237,23 @@ export function GameTablePage() {
   };
 
   const ambientColorGlow: Record<BaseColor, string> = {
-    RED: 'rgba(239, 68, 68, 0.22)',
+    RED: 'rgba(239, 68, 68, 0.24)',
     YELLOW: 'rgba(250, 204, 21, 0.2)',
-    GREEN: 'rgba(16, 185, 129, 0.22)',
-    BLUE: 'rgba(59, 130, 246, 0.24)',
+    GREEN: 'rgba(16, 185, 129, 0.24)',
+    BLUE: 'rgba(59, 130, 246, 0.26)',
+  };
+  const activeOrbitRing: Record<BaseColor, string> = {
+    RED: 'border-red-500/50 shadow-[0_0_50px_rgba(239,68,68,0.28)]',
+    YELLOW: 'border-amber-400/55 shadow-[0_0_50px_rgba(250,204,21,0.26)]',
+    GREEN: 'border-emerald-400/50 shadow-[0_0_50px_rgba(16,185,129,0.28)]',
+    BLUE: 'border-blue-400/50 shadow-[0_0_50px_rgba(59,130,246,0.28)]',
   };
   const nearMercy =
     Boolean(me && !me.eliminated && me.cardCount / gameView.settings.mercyThreshold >= 0.76);
 
   return (
     <div
-      className={`felt-bg relative flex min-h-screen flex-col justify-between overflow-hidden px-2 py-2 sm:px-4 sm:py-3 ${
+      className={`felt-bg relative flex h-[100dvh] flex-col justify-between overflow-hidden px-2 py-2 sm:px-4 sm:py-3 ${
         nearMercy ? 'mercy-vignette' : ''
       }`}
     >
@@ -302,18 +308,28 @@ export function GameTablePage() {
       </div>
 
       {/* Opponents Row */}
-      <div className="relative z-10 mx-auto mt-2 flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 sm:gap-3.5">
+      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 sm:gap-3.5">
         {opponents.map((op) => {
           const active = gameView.currentTurnPlayerId === op.id && !op.eliminated;
           return (
             <div
               key={op.id}
-              className={`glass-panel relative flex w-36 flex-col gap-1.5 rounded-2xl p-2.5 transition-all duration-200 sm:w-44 sm:p-3 ${
+              className={`glass-panel relative flex w-36 flex-col gap-1.5 rounded-2xl p-2 transition-all duration-200 sm:w-44 sm:p-2.5 ${
                 active
-                  ? 'scale-[1.03] ring-2 ring-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.32)]'
+                  ? 'scale-[1.04] ring-2 ring-amber-400 shadow-[0_0_26px_rgba(251,191,36,0.35)]'
                   : 'opacity-90'
               } ${op.eliminated ? 'opacity-35 grayscale' : ''}`}
             >
+              {active && secondsLeft !== null && turnTotal > 0 && (
+                <div className="absolute inset-x-2 top-0 h-1 overflow-hidden rounded-full bg-black/50">
+                  <div
+                    className={`h-full transition-all duration-200 ${
+                      timerUrgent ? 'bg-red-500' : 'bg-amber-400'
+                    }`}
+                    style={{ width: `${timerPct}%` }}
+                  />
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <div className="relative">
                   <Avatar avatarId={op.avatarId} avatarColor={op.avatarColor} size="sm" />
@@ -374,6 +390,11 @@ export function GameTablePage() {
             gameView.pendingDraw > 0 ? 'table-stack-danger' : ''
           }`}
         >
+          {/* Center Felt Spotlight Ring matching Active Color */}
+          <div
+            className={`pointer-events-none absolute h-56 w-56 rounded-full border-2 transition-all duration-500 sm:h-72 sm:w-72 ${activeOrbitRing[gameView.activeColor]}`}
+          />
+
           {/* Etched Felt Arena Watermark */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-[0.06] select-none">
             <span className="font-poster text-6xl tracking-[0.18em] text-amber-200 sm:text-8xl">
