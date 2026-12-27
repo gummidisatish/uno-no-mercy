@@ -1,0 +1,31 @@
+{
+  "name": "NO MERCY — Online Card Game",
+  "short_name": "NO MERCY",
+  "description": "Play real-time online UNO Show 'em No Mercy with friends, stacking chains, Mercy Rule knockouts, and leaderboards.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#091214",
+  "theme_color": "#0f2e28",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
