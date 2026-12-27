@@ -370,10 +370,16 @@ export function GameTablePage() {
       {/* Center Felt Table */}
       <div className="relative mx-auto my-3 flex w-full max-w-3xl flex-1 items-center justify-center px-2">
         <div
-          className={`table-surface relative flex min-h-[235px] w-full flex-col items-center justify-center gap-4 rounded-[3.25rem] px-6 py-6 transition-all duration-300 sm:min-h-[275px] sm:rounded-[5.5rem] ${
+          className={`table-surface relative flex min-h-[245px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[3.25rem] px-6 py-6 transition-all duration-300 sm:min-h-[285px] sm:rounded-[5.5rem] ${
             gameView.pendingDraw > 0 ? 'table-stack-danger' : ''
           }`}
         >
+          {/* Etched Felt Arena Watermark */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-[0.06] select-none">
+            <span className="font-poster text-6xl tracking-[0.18em] text-amber-200 sm:text-8xl">
+              NO MERCY
+            </span>
+          </div>
           {/* Dramatic Action Banner Overlay */}
           {bannerEvent && (
             <div
@@ -446,17 +452,25 @@ export function GameTablePage() {
               </button>
             </div>
 
-            {/* Active Discard Card */}
+            {/* Layered Physical Discard Stack */}
             <div className="relative flex flex-col items-center">
-              <div
-                className={`transition-transform duration-200 ${
-                  gameView.pendingDraw > 0 ? 'animate-shake' : ''
-                }`}
-              >
-                <GameCard card={gameView.topCard} size="lg" />
+              <div className="relative">
+                {gameView.discardPileCount > 1 && (
+                  <div className="pointer-events-none absolute inset-0 -rotate-6 rounded-2xl border-2 border-white/25 bg-slate-900/90 shadow-lg" />
+                )}
+                {gameView.discardPileCount > 2 && (
+                  <div className="pointer-events-none absolute inset-0 rotate-6 rounded-2xl border-2 border-white/20 bg-slate-800/80 shadow-md" />
+                )}
+                <div
+                  className={`relative z-10 transition-transform duration-200 ${
+                    gameView.pendingDraw > 0 ? 'animate-shake' : ''
+                  }`}
+                >
+                  <GameCard card={gameView.topCard} size="lg" />
+                </div>
               </div>
               <div
-                className={`mt-2 flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold shadow-lg ring-1 ring-white/25 ${activeColorMeta.bg} ${
+                className={`mt-2.5 flex items-center justify-center gap-1.5 rounded-full px-4 py-1 text-xs font-extrabold uppercase tracking-wider shadow-lg ring-1 ring-white/30 ${activeColorMeta.bg} ${
                   gameView.activeColor === 'YELLOW' ? 'text-slate-950' : 'text-white'
                 }`}
               >
@@ -600,7 +614,9 @@ export function GameTablePage() {
               const isPlayable = playableSet.has(card.id);
               const mid = (sortedHand.length - 1) / 2;
               const angle = sortedHand.length <= 12 ? (idx - mid) * 1.4 : 0;
-              const drop = sortedHand.length <= 12 ? Math.abs(idx - mid) * 1.6 : 0;
+              const drop =
+                (sortedHand.length <= 12 ? Math.abs(idx - mid) * 1.6 : 0) -
+                (isPlayable ? 8 : 0);
               return (
                 <div
                   key={card.id}
