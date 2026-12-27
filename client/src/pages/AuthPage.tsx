@@ -1,5 +1,6 @@
 import { Flame, Loader2, Shield, Sparkles, Swords, Users } from 'lucide-react';
 import { useState } from 'react';
+import { GameCard } from '../components/GameCard';
 import { api, setStoredToken } from '../lib/api';
 import { AVATAR_COLORS, AVATAR_PRESETS } from '../lib/avatars';
 import { useAppStore } from '../store/useAppStore';
@@ -71,7 +72,43 @@ export function AuthPage() {
             the 25-card Mercy Rule, 7–0 hand swaps, Color Roulette, and live leaderboards.
           </p>
 
-          <div className="grid grid-cols-3 gap-3 pt-2">
+          {/* Showcase Fanned No Mercy Cards */}
+          <div className="flex items-center justify-center pt-2 lg:justify-start">
+            <div className="flex -space-x-6 py-2">
+              <div className="-rotate-12 transition hover:-translate-y-2">
+                <GameCard
+                  card={{ id: 'demo1', color: 'BLUE', kind: 'SKIP_EVERYONE' }}
+                  size="sm"
+                />
+              </div>
+              <div className="-rotate-6 transition hover:-translate-y-2">
+                <GameCard
+                  card={{ id: 'demo2', color: 'RED', kind: 'DISCARD_ALL' }}
+                  size="sm"
+                />
+              </div>
+              <div className="z-10 -translate-y-2 scale-110 transition hover:-translate-y-4">
+                <GameCard
+                  card={{ id: 'demo3', color: 'WILD', kind: 'WILD_DRAW_10', drawAmount: 10 }}
+                  size="sm"
+                />
+              </div>
+              <div className="rotate-6 transition hover:-translate-y-2">
+                <GameCard
+                  card={{ id: 'demo4', color: 'WILD', kind: 'WILD_COLOR_ROULETTE' }}
+                  size="sm"
+                />
+              </div>
+              <div className="rotate-12 transition hover:-translate-y-2">
+                <GameCard
+                  card={{ id: 'demo5', color: 'YELLOW', kind: 'NUMBER', value: 7 }}
+                  size="sm"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 pt-1">
             {[
               { icon: Swords, label: 'Stack +10' },
               { icon: Users, label: 'Friends & Lobbies' },

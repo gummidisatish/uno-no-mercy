@@ -11,6 +11,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { CreateLobbyModal } from '../components/CreateLobbyModal';
+import { GameCard } from '../components/GameCard';
 import { api, type FriendEntry } from '../lib/api';
 import { getSocket } from '../lib/socket';
 import { useAppStore } from '../store/useAppStore';
@@ -72,7 +73,18 @@ export function HomePage() {
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-900/70 via-slate-900/90 to-red-950/70 p-6 shadow-2xl sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-900/75 via-slate-900/95 to-red-950/80 p-6 shadow-2xl sm:p-8">
+        <div className="pointer-events-none absolute -right-4 -top-6 hidden opacity-35 lg:flex lg:-space-x-6">
+          <div className="-rotate-12">
+            <GameCard card={{ id: 'h1', color: 'RED', kind: 'DRAW_4', drawAmount: 4 }} size="sm" />
+          </div>
+          <div className="rotate-6">
+            <GameCard
+              card={{ id: 'h2', color: 'WILD', kind: 'WILD_DRAW_10', drawAmount: 10 }}
+              size="sm"
+            />
+          </div>
+        </div>
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">

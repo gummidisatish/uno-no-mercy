@@ -19,32 +19,32 @@ interface GameCardProps {
 
 const COLOR_STYLES: Record<string, { bg: string; ring: string; text: string; symbol: string }> = {
   RED: {
-    bg: 'from-red-500 via-red-600 to-rose-700',
-    ring: 'border-red-200/80',
+    bg: 'from-red-500 via-red-600 to-rose-800',
+    ring: 'border-red-100/90',
     text: 'text-red-600',
     symbol: '♦',
   },
   YELLOW: {
-    bg: 'from-amber-300 via-yellow-400 to-amber-500',
-    ring: 'border-yellow-100/90',
+    bg: 'from-amber-200 via-yellow-400 to-amber-500',
+    ring: 'border-yellow-50/95',
     text: 'text-amber-600',
     symbol: '●',
   },
   GREEN: {
-    bg: 'from-emerald-400 via-emerald-500 to-green-700',
-    ring: 'border-emerald-200/80',
+    bg: 'from-emerald-400 via-emerald-600 to-green-800',
+    ring: 'border-emerald-100/90',
     text: 'text-emerald-600',
     symbol: '▲',
   },
   BLUE: {
-    bg: 'from-sky-400 via-blue-500 to-indigo-700',
-    ring: 'border-sky-200/80',
+    bg: 'from-sky-400 via-blue-600 to-indigo-800',
+    ring: 'border-sky-100/90',
     text: 'text-blue-600',
     symbol: '■',
   },
   WILD: {
     bg: 'from-slate-900 via-zinc-900 to-black',
-    ring: 'border-amber-300/80',
+    ring: 'border-amber-300/90',
     text: 'text-slate-900',
     symbol: '★',
   },
@@ -59,7 +59,7 @@ export const BASE_COLOR_META: Record<BaseColor, { name: string; bg: string; dot:
 
 const SIZE_CLASSES = {
   sm: 'h-24 w-16 rounded-xl text-xs',
-  md: 'h-32 w-22 sm:h-36 sm:w-24 rounded-2xl text-sm',
+  md: 'h-[8.5rem] w-[5.75rem] sm:h-36 sm:w-[6.25rem] rounded-2xl text-sm',
   lg: 'h-40 w-28 sm:h-44 sm:w-32 rounded-2xl text-base',
 };
 
@@ -70,7 +70,13 @@ function renderCenterGlyph(card: Card, size: 'sm' | 'md' | 'lg') {
 
   switch (card.kind) {
     case 'NUMBER':
-      return <span className={`font-display font-bold leading-none ${numCls}`}>{card.value}</span>;
+      return (
+        <span
+          className={`font-display font-bold leading-none drop-shadow-[0_1px_0_rgba(0,0,0,0.12)] ${numCls}`}
+        >
+          {card.value}
+        </span>
+      );
     case 'SKIP':
       return <Ban className={iconCls} strokeWidth={2.75} />;
     case 'REVERSE':
@@ -87,11 +93,13 @@ function renderCenterGlyph(card: Card, size: 'sm' | 'md' | 'lg') {
       return (
         <div className="flex flex-col items-center leading-none">
           <RefreshCw className={size === 'sm' ? 'h-3.5 w-3.5' : 'h-5 w-5'} />
-          <span className={`font-display font-bold ${size === 'sm' ? 'text-lg' : 'text-2xl'}`}>+4</span>
+          <span className={`font-display font-bold ${size === 'sm' ? 'text-lg' : 'text-2xl'}`}>
+            +4
+          </span>
         </div>
       );
     case 'WILD_DRAW_6':
-      return <span className={`font-display font-bold text-red-500 ${numCls}`}>+6</span>;
+      return <span className={`font-display font-bold text-red-600 ${numCls}`}>+6</span>;
     case 'WILD_DRAW_10':
       return (
         <div className="flex flex-col items-center leading-none">
@@ -151,19 +159,18 @@ export function GameCard({
       type="button"
       onClick={onClick}
       disabled={!onClick}
-      className={`card-shadow relative flex select-none flex-col items-center justify-center overflow-hidden border-[3px] bg-gradient-to-br p-1.5 transition-all duration-150 ${SIZE_CLASSES[size]} ${style.bg} ${style.ring} ${
+      className={`card-shadow card-gloss relative flex select-none flex-col items-center justify-center overflow-hidden border-[3px] bg-gradient-to-br p-1.5 transition-all duration-150 ${SIZE_CLASSES[size]} ${style.bg} ${style.ring} ${
         playable
-          ? 'cursor-pointer ring-4 ring-amber-300/90 hover:-translate-y-4 hover:scale-105'
+          ? 'playable-glow cursor-pointer hover:z-20 hover:-translate-y-5 hover:scale-105'
           : onClick
-            ? 'cursor-pointer hover:-translate-y-1'
+            ? 'cursor-pointer hover:-translate-y-1.5'
             : 'cursor-default'
-      } ${dimmed ? 'opacity-50 grayscale-[35%]' : ''} ${className}`}
-      style={{ width: size === 'md' ? '5.5rem' : undefined }}
+      } ${dimmed ? 'opacity-45 grayscale-[40%]' : ''} ${className}`}
     >
-      {/* Wild 4-color accent ring */}
+      {/* Wild 4-color foil ring */}
       {isWild && (
         <div
-          className="pointer-events-none absolute inset-1 rounded-xl opacity-90"
+          className="pointer-events-none absolute inset-1 rounded-xl opacity-95"
           style={{
             background:
               'conic-gradient(#ef4444 0deg 90deg, #facc15 90deg 180deg, #22c55e 180deg 270deg, #3b82f6 270deg 360deg)',
@@ -179,12 +186,12 @@ export function GameCard({
         }`}
       >
         <span>{tag}</span>
-        <span className="opacity-80">{style.symbol}</span>
+        <span className="opacity-85">{style.symbol}</span>
       </div>
 
       {/* Center White Oval */}
       <div
-        className={`relative z-10 flex h-[64%] w-[78%] -rotate-12 items-center justify-center rounded-[50%] bg-white/95 shadow-inner ${style.text}`}
+        className={`relative z-10 flex h-[64%] w-[78%] -rotate-12 items-center justify-center rounded-[50%] bg-gradient-to-b from-white via-white to-slate-100 shadow-[inset_0_2px_6px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.2)] ${style.text}`}
       >
         <div className="rotate-12">{renderCenterGlyph(card, size)}</div>
       </div>
@@ -194,7 +201,7 @@ export function GameCard({
         card.kind === 'SKIP_EVERYONE' ||
         card.kind === 'WILD_COLOR_ROULETTE') && (
         <div
-          className={`absolute bottom-1 z-10 text-center text-[8px] font-extrabold uppercase tracking-wider sm:text-[9px] ${
+          className={`absolute bottom-1 z-10 text-center text-[8px] font-extrabold uppercase tracking-wider drop-shadow-sm sm:text-[9px] ${
             isLight ? 'text-slate-900' : 'text-white'
           }`}
         >
@@ -215,5 +222,30 @@ export function GameCard({
         {tag}
       </div>
     </button>
+  );
+}
+
+/**
+ * Tiny fanned card-back strip shown on opponent badges to visualize hand size.
+ */
+export function MiniCardFan({ count }: { count: number }) {
+  const shown = Math.min(8, count);
+  if (shown === 0) return null;
+  return (
+    <div className="flex items-center justify-center -space-x-2.5 pt-0.5">
+      {Array.from({ length: shown }, (_, i) => {
+        const rot = (i - (shown - 1) / 2) * 5;
+        return (
+          <div
+            key={i}
+            className="h-5 w-3.5 rounded-[3px] border border-amber-200/70 bg-gradient-to-br from-red-600 via-slate-900 to-black shadow-sm"
+            style={{ transform: `rotate(${rot}deg)` }}
+          />
+        );
+      })}
+      {count > 8 && (
+        <span className="pl-3 text-[9px] font-extrabold text-amber-300">+{count - 8}</span>
+      )}
+    </div>
   );
 }
