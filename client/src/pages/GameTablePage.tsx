@@ -253,7 +253,7 @@ export function GameTablePage() {
 
   return (
     <div
-      className={`felt-bg relative flex h-[100dvh] flex-col justify-between overflow-hidden px-2 py-2 sm:px-4 sm:py-3 ${
+      className={`felt-bg relative flex min-h-[100dvh] flex-col justify-between overflow-x-hidden px-2 py-2 sm:px-4 sm:py-2.5 ${
         nearMercy ? 'mercy-vignette' : ''
       }`}
     >
@@ -307,14 +307,14 @@ export function GameTablePage() {
         </div>
       </div>
 
-      {/* Opponents Row */}
-      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 sm:gap-3.5">
+      {/* Opponents Row (single compact row so hand is never pushed off-screen in 6-player games) */}
+      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-6xl flex-nowrap items-stretch justify-start gap-2 overflow-x-auto pb-1 sm:justify-center sm:gap-3">
         {opponents.map((op) => {
           const active = gameView.currentTurnPlayerId === op.id && !op.eliminated;
           return (
             <div
               key={op.id}
-              className={`glass-panel relative flex w-36 flex-col gap-1.5 rounded-2xl p-2 transition-all duration-200 sm:w-44 sm:p-2.5 ${
+              className={`glass-panel relative flex w-32 shrink-0 flex-col gap-1 rounded-2xl p-2 transition-all duration-200 sm:w-40 sm:p-2.5 ${
                 active
                   ? 'scale-[1.04] ring-2 ring-amber-400 shadow-[0_0_26px_rgba(251,191,36,0.35)]'
                   : 'opacity-90'
@@ -384,9 +384,9 @@ export function GameTablePage() {
       </div>
 
       {/* Center Felt Table */}
-      <div className="relative mx-auto my-3 flex w-full max-w-3xl flex-1 items-center justify-center px-2">
+      <div className="relative mx-auto my-1.5 flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center px-1 sm:my-2 sm:px-2">
         <div
-          className={`table-surface relative flex min-h-[245px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[3.25rem] px-6 py-6 transition-all duration-300 sm:min-h-[285px] sm:rounded-[5.5rem] ${
+          className={`table-surface relative flex min-h-[155px] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[2rem] px-3 py-2.5 transition-all duration-300 sm:min-h-[230px] sm:gap-3 sm:rounded-[5rem] sm:px-5 sm:py-4 ${
             gameView.pendingDraw > 0 ? 'table-stack-danger' : ''
           }`}
         >
@@ -442,31 +442,31 @@ export function GameTablePage() {
           </div>
 
           {/* Draw + Discard Piles */}
-          <div className="flex items-center gap-6 sm:gap-10">
+          <div className="flex items-center gap-4 sm:gap-10">
             {/* Layered Draw Pile */}
             <div className="relative">
-              <div className="pointer-events-none absolute -left-1 top-1 h-36 w-24 rounded-2xl border border-white/15 bg-slate-950/90 sm:h-44 sm:w-32" />
+              <div className="pointer-events-none absolute -left-1 top-1 h-28 w-20 rounded-xl border border-white/15 bg-slate-950/90 sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32" />
               <button
                 type="button"
                 onClick={handleDraw}
                 disabled={!gameView.canDraw}
-                className={`card-shadow card-gloss btn-tactile relative flex h-36 w-24 flex-col items-center justify-center overflow-hidden rounded-2xl border-[3px] border-amber-200/60 bg-gradient-to-br from-slate-800 via-slate-900 to-black transition sm:h-44 sm:w-32 ${
+                className={`card-shadow card-gloss btn-tactile relative flex h-28 w-20 flex-col items-center justify-center overflow-hidden rounded-xl border-[3px] border-amber-200/60 bg-gradient-to-br from-slate-800 via-slate-900 to-black transition sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32 ${
                   gameView.canDraw
                     ? 'cursor-pointer ring-4 ring-emerald-400/80 hover:-translate-y-1.5 hover:scale-105'
                     : 'cursor-default opacity-85'
                 }`}
               >
-                <div className="font-display text-lg font-bold tracking-wide text-amber-400 drop-shadow sm:text-2xl">
+                <div className="font-display text-sm font-bold tracking-wide text-amber-400 drop-shadow sm:text-2xl">
                   NO
                 </div>
-                <div className="font-display text-lg font-bold leading-none text-red-500 drop-shadow sm:text-2xl">
+                <div className="font-display text-sm font-bold leading-none text-red-500 drop-shadow sm:text-2xl">
                   MERCY
                 </div>
-                <div className="mt-2 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
+                <div className="mt-1 rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold text-slate-200 sm:mt-2 sm:px-2.5 sm:text-[10px]">
                   {gameView.drawPileCount} left
                 </div>
                 {gameView.canDraw && (
-                  <div className="mt-1 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                  <div className="mt-0.5 rounded-full bg-emerald-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-emerald-300 sm:mt-1 sm:px-2 sm:text-[10px]">
                     {gameView.pendingDraw > 0 ? `Draw +${gameView.pendingDraw}` : 'Draw 1'}
                   </div>
                 )}
@@ -629,8 +629,8 @@ export function GameTablePage() {
         </div>
 
         {/* My Hand (gentle arc fan on larger hands) */}
-        <div className="overflow-x-auto pb-2 pt-5">
-          <div className="mx-auto flex w-max items-end justify-center gap-1 px-4 sm:-space-x-2">
+        <div className="overflow-x-auto pb-1.5 pt-2.5 sm:pb-2 sm:pt-4">
+          <div className="mx-auto flex w-max items-end justify-center gap-1 px-3 sm:-space-x-2 sm:px-4">
             {sortedHand.map((card, idx) => {
               const isPlayable = playableSet.has(card.id);
               const mid = (sortedHand.length - 1) / 2;

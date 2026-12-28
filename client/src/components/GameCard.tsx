@@ -59,8 +59,8 @@ export const BASE_COLOR_META: Record<BaseColor, { name: string; bg: string; dot:
 
 const SIZE_CLASSES = {
   sm: 'h-24 w-16 rounded-xl text-xs',
-  md: 'h-[8.5rem] w-[5.75rem] sm:h-36 sm:w-[6.25rem] rounded-2xl text-sm',
-  lg: 'h-40 w-28 sm:h-44 sm:w-32 rounded-2xl text-base',
+  md: 'h-[6.75rem] w-[4.5rem] sm:h-36 sm:w-[6.25rem] rounded-xl sm:rounded-2xl text-xs sm:text-sm',
+  lg: 'h-28 w-20 sm:h-40 sm:w-28 md:h-44 md:w-32 rounded-xl sm:rounded-2xl text-sm sm:text-base',
 };
 
 function renderCenterGlyph(card: Card, size: 'sm' | 'md' | 'lg') {
@@ -232,7 +232,7 @@ export function MiniCardFan({ count }: { count: number }) {
   const shown = Math.min(8, count);
   if (shown === 0) return null;
   return (
-    <div className="flex items-center justify-center -space-x-2.5 pt-0.5">
+    <div className="hidden items-center justify-center -space-x-2.5 pt-0.5 sm:flex">
       {Array.from({ length: shown }, (_, i) => {
         const rot = (i - (shown - 1) / 2) * 5;
         return (
