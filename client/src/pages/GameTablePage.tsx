@@ -253,7 +253,7 @@ export function GameTablePage() {
 
   return (
     <div
-      className={`felt-bg relative flex min-h-[100dvh] flex-col justify-between overflow-x-hidden px-2 py-2 sm:px-4 sm:py-2.5 ${
+      className={`felt-bg relative flex h-[100dvh] flex-col justify-between overflow-hidden px-2 py-1.5 sm:px-4 sm:py-2.5 ${
         nearMercy ? 'mercy-vignette' : ''
       }`}
     >
@@ -307,14 +307,14 @@ export function GameTablePage() {
         </div>
       </div>
 
-      {/* Opponents Row (single compact row so hand is never pushed off-screen in 6-player games) */}
-      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-6xl flex-nowrap items-stretch justify-start gap-2 overflow-x-auto pb-1 sm:justify-center sm:gap-3">
+      {/* Opponents Row (single compact row pinned at top) */}
+      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-6xl shrink-0 flex-nowrap items-stretch justify-start gap-1.5 overflow-x-auto pb-1 sm:justify-center sm:gap-3">
         {opponents.map((op) => {
           const active = gameView.currentTurnPlayerId === op.id && !op.eliminated;
           return (
             <div
               key={op.id}
-              className={`glass-panel relative flex w-32 shrink-0 flex-col gap-1 rounded-2xl p-2 transition-all duration-200 sm:w-40 sm:p-2.5 ${
+              className={`glass-panel relative flex w-28 shrink-0 flex-col gap-1 rounded-2xl p-1.5 transition-all duration-200 sm:w-40 sm:gap-1.5 sm:p-2.5 ${
                 active
                   ? 'scale-[1.04] ring-2 ring-amber-400 shadow-[0_0_26px_rgba(251,191,36,0.35)]'
                   : 'opacity-90'
@@ -384,9 +384,9 @@ export function GameTablePage() {
       </div>
 
       {/* Center Felt Table */}
-      <div className="relative mx-auto my-1.5 flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center px-1 sm:my-2 sm:px-2">
+      <div className="relative mx-auto my-1 flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center px-1 sm:my-2 sm:px-2">
         <div
-          className={`table-surface relative flex min-h-[155px] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[2rem] px-3 py-2.5 transition-all duration-300 sm:min-h-[230px] sm:gap-3 sm:rounded-[5rem] sm:px-5 sm:py-4 ${
+          className={`table-surface relative flex h-full max-h-full w-full flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[2rem] px-3 py-2 transition-all duration-300 sm:min-h-[230px] sm:gap-3 sm:rounded-[5rem] sm:px-5 sm:py-4 ${
             gameView.pendingDraw > 0 ? 'table-stack-danger' : ''
           }`}
         >
@@ -445,12 +445,12 @@ export function GameTablePage() {
           <div className="flex items-center gap-4 sm:gap-10">
             {/* Layered Draw Pile */}
             <div className="relative">
-              <div className="pointer-events-none absolute -left-1 top-1 h-28 w-20 rounded-xl border border-white/15 bg-slate-950/90 sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32" />
+              <div className="pointer-events-none absolute -left-1 top-1 h-24 w-16 rounded-xl border border-white/15 bg-slate-950/90 sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32" />
               <button
                 type="button"
                 onClick={handleDraw}
                 disabled={!gameView.canDraw}
-                className={`card-shadow card-gloss btn-tactile relative flex h-28 w-20 flex-col items-center justify-center overflow-hidden rounded-xl border-[3px] border-amber-200/60 bg-gradient-to-br from-slate-800 via-slate-900 to-black transition sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32 ${
+                className={`card-shadow card-gloss btn-tactile relative flex h-24 w-16 flex-col items-center justify-center overflow-hidden rounded-xl border-[3px] border-amber-200/60 bg-gradient-to-br from-slate-800 via-slate-900 to-black transition sm:h-40 sm:w-28 sm:rounded-2xl md:h-44 md:w-32 ${
                   gameView.canDraw
                     ? 'cursor-pointer ring-4 ring-emerald-400/80 hover:-translate-y-1.5 hover:scale-105'
                     : 'cursor-default opacity-85'
@@ -540,8 +540,8 @@ export function GameTablePage() {
         </div>
       </div>
 
-      {/* Player Controls + Hand */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl space-y-1.5">
+      {/* Player Controls + Hand (always pinned at bottom of screen) */}
+      <div className="relative z-20 mx-auto w-full max-w-6xl shrink-0 space-y-1 pb-[max(0.35rem,env(safe-area-inset-bottom))]">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
             {me && (

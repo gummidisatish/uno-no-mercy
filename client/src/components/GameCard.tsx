@@ -59,8 +59,8 @@ export const BASE_COLOR_META: Record<BaseColor, { name: string; bg: string; dot:
 
 const SIZE_CLASSES = {
   sm: 'h-24 w-16 rounded-xl text-xs',
-  md: 'h-[6.75rem] w-[4.5rem] sm:h-36 sm:w-[6.25rem] rounded-xl sm:rounded-2xl text-xs sm:text-sm',
-  lg: 'h-28 w-20 sm:h-40 sm:w-28 md:h-44 md:w-32 rounded-xl sm:rounded-2xl text-sm sm:text-base',
+  md: 'h-[6.25rem] w-[4.25rem] sm:h-36 sm:w-[6.25rem] rounded-xl sm:rounded-2xl text-xs sm:text-sm',
+  lg: 'h-24 w-16 sm:h-40 sm:w-28 md:h-44 md:w-32 rounded-xl sm:rounded-2xl text-xs sm:text-base',
 };
 
 function renderCenterGlyph(card: Card, size: 'sm' | 'md' | 'lg') {
